@@ -23,21 +23,31 @@ export default function Home() {
             : "bg-[linear-gradient(180deg,_var(--surface)_0%,_var(--turquoise)_28%,_var(--ocean)_58%,_var(--deep-blue)_78%,_var(--midnight)_100%)]"
         }`}
       >
+        <div className="hero-light-rays" data-theme={theme} aria-hidden="true">
+          {Array.from({ length: 4 }, (_, index) => (
+            <span key={index} />
+          ))}
+        </div>
         <div className="landing-bubbles" aria-hidden="true">
           {Array.from({ length: 12 }, (_, index) => (
             <span key={index} />
           ))}
         </div>
         <div className="relative z-10 flex w-full max-w-2xl flex-col items-center justify-center gap-6 text-center">
-          <h1 className={`hero-title text-3xl font-semibold leading-9 tracking-tight drop-shadow-[0_2px_12px_rgba(2,8,18,0.25)] ${theme === "dark" ? "text-white" : "text-[#071A3D]"}`}>
-            <span>Hello,</span>{" "}
-            <span>I&apos;m</span>{" "}
-            <span>Temi</span>{" "}
-            <span>Bankole</span>
+          <h1
+            className={`hero-title flex flex-col items-center tracking-tight drop-shadow-[0_2px_12px_rgba(2,8,18,0.25)] ${
+              theme === "dark" ? "text-white" : "text-[#071A3D]"
+            }`}
+          >
+            <span className="text-base font-medium leading-6 sm:text-lg">Hi, I&apos;m</span>
+            <span className="whitespace-nowrap text-[clamp(2rem,10vw,3rem)] font-bold leading-tight sm:text-6xl md:text-7xl">
+              Temi Bankole
+            </span>
           </h1>
           <RotatingWords />
           <p className="max-w-xs text-lg leading-7 text-white/80">
-            A software development student, varsity athlete, and builder creating solutions that make a positive impact. Ready to DIVE into the next challenge.</p>
+            A software development student, varsity athlete, and builder creating solutions that make a positive impact. Always chasing the next challenge.
+          </p>
           <div className="flex w-full max-w-xs flex-col gap-4 sm:flex-row">
             <a
               href="#projects"
@@ -47,7 +57,7 @@ export default function Home() {
                   : "bg-white text-[#071A3D] hover:bg-[#29B6D1]"
               }`}
             >
-              View Projects
+              Dive In
             </a>
             <a
               href="#contact"

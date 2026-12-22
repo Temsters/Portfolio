@@ -38,6 +38,81 @@ p {
   font-family: var(--font-inter), Arial, Helvetica, sans-serif;
 }
 
+.hero-light-rays {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.hero-light-rays span {
+  position: absolute;
+  top: -8%;
+  left: var(--ray-left);
+  width: var(--ray-width);
+  height: 96%;
+  clip-path: polygon(36% 0, 64% 0, 100% 100%, 0 100%);
+  transform: rotate(var(--ray-angle));
+  transform-origin: top center;
+  background: linear-gradient(
+    to bottom,
+    rgba(255, 250, 232, 0.28),
+    rgba(255, 250, 232, 0.1) 48%,
+    rgba(255, 250, 232, 0)
+  );
+  filter: blur(22px);
+  opacity: 0.32;
+  animation: hero-light-ray-sway var(--ray-duration) ease-in-out infinite alternate;
+}
+
+.hero-light-rays[data-theme="dark"] span {
+  background: linear-gradient(
+    to bottom,
+    rgba(190, 222, 255, 0.3),
+    rgba(130, 185, 255, 0.12) 48%,
+    rgba(130, 185, 255, 0)
+  );
+}
+
+.hero-light-rays span:nth-child(1) {
+  --ray-left: 2%;
+  --ray-width: 22%;
+  --ray-angle: -14deg;
+  --ray-duration: 34s;
+}
+
+.hero-light-rays span:nth-child(2) {
+  --ray-left: 28%;
+  --ray-width: 18%;
+  --ray-angle: -8deg;
+  --ray-duration: 39s;
+}
+
+.hero-light-rays span:nth-child(3) {
+  --ray-left: 56%;
+  --ray-width: 21%;
+  --ray-angle: 10deg;
+  --ray-duration: 36s;
+}
+
+.hero-light-rays span:nth-child(4) {
+  --ray-left: 82%;
+  --ray-width: 18%;
+  --ray-angle: 16deg;
+  --ray-duration: 42s;
+}
+
+@keyframes hero-light-ray-sway {
+  from {
+    transform: translateX(-10px) rotate(var(--ray-angle));
+  }
+
+  to {
+    transform: translateX(10px) rotate(var(--ray-angle));
+  }
+}
+
 .landing-bubbles {
   position: absolute;
   inset: 0;
@@ -195,14 +270,6 @@ p {
   animation-delay: 220ms;
 }
 
-.hero-title span:nth-child(3) {
-  animation-delay: 340ms;
-}
-
-.hero-title span:nth-child(4) {
-  animation-delay: 460ms;
-}
-
 @keyframes hero-word-in {
   from {
     opacity: 0;
@@ -219,6 +286,10 @@ p {
 
 @media (prefers-reduced-motion: reduce) {
   .hero-title span {
+    animation: none;
+  }
+
+  .hero-light-rays span {
     animation: none;
   }
 
