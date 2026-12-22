@@ -12,10 +12,10 @@ export default function Navbar() {
   const closeMenu = () => setIsOpen(false);
 
   const navLinks = [
-    { label: "About", href: "#about" },
-    { label: "Skills", href: "#skills" },
-    { label: "Projects", href: "#projects" },
-    { label: "Contact", href: "#contact" },
+    { label: "About", href: "/#about" },
+    { label: "Skills", href: "/#skills" },
+    { label: "Projects", href: "/#projects" },
+    { label: "Contact", href: "/#contact" },
   ];
 
   return (
@@ -33,13 +33,13 @@ export default function Navbar() {
             </div>
             <div className="hidden md:block">
               <div className="ml-10 flex items-baseline space-x-4">
-                <a href="#home" className="px-3 py-2 rounded-md text-sm font-medium bg-[#0E3D6E] text-white">
+                <Link href="/#home" className="px-3 py-2 rounded-md text-sm font-medium bg-[#0E3D6E] text-white">
                   Home
-                </a>
+                </Link>
                 {navLinks.map(({ label, href }) => (
-                  <a key={label} href={href} className="px-3 py-2 rounded-md text-sm font-medium text-gray-300 hover:bg-gray-700 hover:text-white">
+                  <Link key={label} href={href} className="px-3 py-2 rounded-md text-sm font-medium text-gray-300 hover:bg-gray-700 hover:text-white">
                     {label}
-                  </a>
+                  </Link>
                 ))}
               </div>
             </div>
@@ -54,13 +54,13 @@ export default function Navbar() {
 
       <div className={`${isOpen ? "block" : "hidden"} md:hidden`}>
         <div className="px-2 pt-2 pb-3 space-y-1 sm:px-3">
-          <a href="#home" onClick={closeMenu} className="block px-3 py-2 rounded-md text-base font-medium bg-[#0E3D6E] text-white">
+          <Link href="/#home" onClick={closeMenu} className="block px-3 py-2 rounded-md text-base font-medium bg-[#0E3D6E] text-white">
             Home
-          </a>
+          </Link>
           {navLinks.map(({ label, href }) => (
-            <a key={label} href={href} onClick={closeMenu} className="block px-3 py-2 rounded-md text-base font-medium text-gray-300 hover:bg-gray-700 hover:text-white">
+            <Link key={label} href={href} onClick={closeMenu} className="block px-3 py-2 rounded-md text-base font-medium text-gray-300 hover:bg-gray-700 hover:text-white">
               {label}
-            </a>
+            </Link>
           ))}
         </div>
       </div>

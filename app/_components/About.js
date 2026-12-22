@@ -9,7 +9,7 @@ export default function About() {
     {
       degree: "Bachelor of Technology - Software Development",
       school: "Southern Alberta Institute of Technology (SAIT)",
-      period: "Fall 2026 - Present",
+      period: "Ongoing",
       gpa:null,
       badge: null
 
