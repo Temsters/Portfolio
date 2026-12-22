@@ -26,13 +26,13 @@ export default function Home() {
           <div className="flex w-full max-w-xs flex-col gap-4 sm:flex-row">
             <a
               href="/docs"
-              className="flex w-full items-center justify-center rounded-lg bg-white px-4 py-2 text-sm font-medium text-[#071A3D] shadow-md transition duration-200 hover:scale-105 hover:bg-slate-100 focus:outline-none focus:ring-2 focus:ring-[#7FE7E3] focus:ring-offset-2"
+              className="flex w-full items-center justify-center rounded-lg bg-white px-6 py-3 text-sm font-medium text-[#071A3D] shadow-md transition duration-200 hover:scale-105 hover:bg-slate-100 focus:outline-none focus:ring-2 focus:ring-[#7FE7E3] focus:ring-offset-2"
             >
               View Projects
             </a>
             <a
               href="/examples"
-              className="flex w-full items-center justify-center rounded-lg bg-[#071A3D] px-4 py-2 text-sm font-medium text-white shadow-md transition duration-200 hover:scale-105 hover:bg-[#102F6B] focus:outline-none focus:ring-2 focus:ring-[#29B6D1] focus:ring-offset-2"
+              className="flex w-full items-center justify-center rounded-lg bg-[#071A3D] px-6 py-3 text-sm font-medium text-white shadow-md transition duration-200 hover:scale-105 hover:bg-[#102F6B] focus:outline-none focus:ring-2 focus:ring-[#29B6D1] focus:ring-offset-2"
             >
               Contact Me
             </a>
