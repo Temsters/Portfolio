@@ -23,12 +23,7 @@ export default function Home() {
             : "bg-[linear-gradient(180deg,_var(--surface)_0%,_var(--turquoise)_28%,_var(--ocean)_58%,_var(--deep-blue)_78%,_var(--midnight)_100%)]"
         }`}
       >
-        <div className="hero-light-rays" data-theme={theme} aria-hidden="true">
-          {Array.from({ length: 4 }, (_, index) => (
-            <span key={index} />
-          ))}
-        </div>
-        <div className="landing-bubbles" aria-hidden="true">
+        <div className="landing-bubbles" data-theme={theme} aria-hidden="true">
           {Array.from({ length: 12 }, (_, index) => (
             <span key={index} />
           ))}
