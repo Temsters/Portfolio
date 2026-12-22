@@ -2,11 +2,13 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { FiMenu, FiX } from "react-icons/fi";
+import { FiMenu, FiMoon, FiSun, FiX } from "react-icons/fi";
 import BubbleIcon from "./BubbleIcon";
+import { useTheme } from "./ThemeProvider";
 
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
+  const { theme, toggleTheme } = useTheme();
 
   const toggleMenu = () => setIsOpen(!isOpen);
   const closeMenu = () => setIsOpen(false);
@@ -19,7 +21,14 @@ export default function Navbar() {
   ];
 
   return (
-    <nav className="sticky top-0 z-50 w-full bg-[#105197]" style={{ borderBottom: "3px solid #0A2540" }}>
+    <nav
+      className={`sticky top-0 z-50 w-full ${
+        theme === "dark" ? "bg-[#020812]" : "bg-[#105197]"
+      }`}
+      style={{
+        borderBottom: `3px solid ${theme === "dark" ? "#29B6D1" : "#0A2540"}`,
+      }}
+    >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16">
           <div className="flex items-center">
@@ -44,8 +53,25 @@ export default function Navbar() {
               </div>
             </div>
           </div>
-          <div className="-mr-2 flex md:hidden">
-            <button onClick={toggleMenu} type="button" aria-expanded={isOpen} aria-label="Toggle menu" className="inline-flex items-center justify-center p-2 rounded-md text-gray-400 hover:text-white hover:bg-gray-700 focus:outline-none">
+          <div className="-mr-2 flex items-center gap-2">
+            <button
+              onClick={toggleTheme}
+              type="button"
+              aria-label={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
+              aria-pressed={theme === "dark"}
+              className={`inline-flex items-center justify-center rounded-md p-2 transition focus:outline-none focus:ring-2 focus:ring-cyan-300 ${
+                theme === "dark"
+                  ? "text-cyan-200 hover:bg-white/10"
+                  : "text-gray-300 hover:bg-gray-700 hover:text-white"
+              }`}
+            >
+              {theme === "dark" ? (
+                <FiSun className="h-5 w-5" aria-hidden="true" />
+              ) : (
+                <FiMoon className="h-5 w-5" aria-hidden="true" />
+              )}
+            </button>
+            <button onClick={toggleMenu} type="button" aria-expanded={isOpen} aria-label="Toggle menu" className="inline-flex items-center justify-center p-2 rounded-md text-gray-400 hover:text-white hover:bg-gray-700 focus:outline-none md:hidden">
               {isOpen ? <FiX className="h-6 w-6" /> : <FiMenu className="h-6 w-6" />}
             </button>
           </div>

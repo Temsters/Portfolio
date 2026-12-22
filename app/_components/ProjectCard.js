@@ -1,8 +1,14 @@
 import Image from "next/image";
 
-export default function ProjectCard({ project }) {
+export default function ProjectCard({ project, isDark }) {
   return (
-    <div className="flex flex-col rounded-2xl border border-white/10 bg-white/10 p-4 backdrop-blur">
+    <div
+      className={`flex flex-col rounded-2xl p-4 backdrop-blur transition duration-300 ${
+        isDark
+          ? "border border-cyan-200/20 bg-gradient-to-br from-[#0B2548] via-[#071A3D] to-[#020812] shadow-[0_12px_36px_rgba(2,8,18,0.5)] hover:border-cyan-200/40 hover:shadow-[0_14px_36px_rgba(41,182,209,0.14)]"
+          : "border border-white/10 bg-white/10"
+      }`}
+    >
       <a
         href={project.image.src}
         target="_blank"
@@ -35,7 +41,11 @@ export default function ProjectCard({ project }) {
             href={l.url}
             target="_blank"
             rel="noreferrer"
-            className="rounded-lg bg-white px-4 py-2 text-sm font-medium text-slate-900 transition duration-150 hover:bg-cyan-200 hover:shadow-lg active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-900"
+            className={`rounded-lg px-4 py-2 text-sm font-medium transition-all duration-150 hover:scale-105 hover:shadow-lg active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-900 ${
+              isDark
+                ? "bg-[#7FE7E3] text-[#071A3D] hover:bg-[#a4f3ef]"
+                : "bg-white text-slate-900 hover:bg-[#29B6D1]"
+            }`}
           >
             {l.label}
           </a>

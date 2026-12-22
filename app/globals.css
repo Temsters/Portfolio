@@ -38,6 +38,149 @@ p {
   font-family: var(--font-inter), Arial, Helvetica, sans-serif;
 }
 
+.landing-bubbles {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.landing-bubbles span {
+  position: absolute;
+  bottom: -1.5rem;
+  left: var(--bubble-left);
+  width: var(--bubble-size);
+  aspect-ratio: 1;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 30% 28%,
+    rgba(255, 255, 255, 0.48),
+    rgba(255, 255, 255, 0.12) 48%,
+    rgba(255, 255, 255, 0.04)
+  );
+  box-shadow: inset -2px -3px 6px rgba(7, 26, 61, 0.12);
+  opacity: 0;
+  animation: landing-bubble-rise var(--bubble-duration) linear var(--bubble-delay) infinite;
+}
+
+.landing-bubbles span:nth-child(1) {
+  --bubble-left: 6%;
+  --bubble-size: 13px;
+  --bubble-duration: 26s;
+  --bubble-delay: -15s;
+  --bubble-drift: 20px;
+}
+
+.landing-bubbles span:nth-child(2) {
+  --bubble-left: 14%;
+  --bubble-size: 8px;
+  --bubble-duration: 32s;
+  --bubble-delay: -22s;
+  --bubble-drift: -18px;
+}
+
+.landing-bubbles span:nth-child(3) {
+  --bubble-left: 23%;
+  --bubble-size: 17px;
+  --bubble-duration: 29s;
+  --bubble-delay: -5s;
+  --bubble-drift: 14px;
+}
+
+.landing-bubbles span:nth-child(4) {
+  --bubble-left: 33%;
+  --bubble-size: 10px;
+  --bubble-duration: 23s;
+  --bubble-delay: -11s;
+  --bubble-drift: 24px;
+}
+
+.landing-bubbles span:nth-child(5) {
+  --bubble-left: 42%;
+  --bubble-size: 14px;
+  --bubble-duration: 34s;
+  --bubble-delay: -27s;
+  --bubble-drift: -20px;
+}
+
+.landing-bubbles span:nth-child(6) {
+  --bubble-left: 51%;
+  --bubble-size: 9px;
+  --bubble-duration: 27s;
+  --bubble-delay: -17s;
+  --bubble-drift: 16px;
+}
+
+.landing-bubbles span:nth-child(7) {
+  --bubble-left: 60%;
+  --bubble-size: 18px;
+  --bubble-duration: 31s;
+  --bubble-delay: -8s;
+  --bubble-drift: -16px;
+}
+
+.landing-bubbles span:nth-child(8) {
+  --bubble-left: 69%;
+  --bubble-size: 11px;
+  --bubble-duration: 24s;
+  --bubble-delay: -19s;
+  --bubble-drift: 20px;
+}
+
+.landing-bubbles span:nth-child(9) {
+  --bubble-left: 78%;
+  --bubble-size: 15px;
+  --bubble-duration: 35s;
+  --bubble-delay: -28s;
+  --bubble-drift: -14px;
+}
+
+.landing-bubbles span:nth-child(10) {
+  --bubble-left: 87%;
+  --bubble-size: 9px;
+  --bubble-duration: 28s;
+  --bubble-delay: -4s;
+  --bubble-drift: 12px;
+}
+
+.landing-bubbles span:nth-child(11) {
+  --bubble-left: 94%;
+  --bubble-size: 12px;
+  --bubble-duration: 33s;
+  --bubble-delay: -13s;
+  --bubble-drift: -22px;
+}
+
+.landing-bubbles span:nth-child(12) {
+  --bubble-left: 28%;
+  --bubble-size: 7px;
+  --bubble-duration: 22s;
+  --bubble-delay: -16s;
+  --bubble-drift: 10px;
+}
+
+@keyframes landing-bubble-rise {
+  0% {
+    transform: translate3d(0, 0, 0) scale(0.8);
+    opacity: 0;
+  }
+
+  12% {
+    opacity: 0.35;
+  }
+
+  88% {
+    opacity: 0.28;
+  }
+
+  100% {
+    transform: translate3d(var(--bubble-drift), -110vh, 0) scale(1.05);
+    opacity: 0;
+  }
+}
+
 .hero-title span {
   display: inline-block;
   animation: hero-word-in 700ms cubic-bezier(0.22, 1, 0.36, 1) both;
@@ -77,5 +220,9 @@ p {
 @media (prefers-reduced-motion: reduce) {
   .hero-title span {
     animation: none;
+  }
+
+  .landing-bubbles {
+    display: none;
   }
 }
