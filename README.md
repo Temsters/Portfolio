@@ -2,7 +2,7 @@
 
 Personal portfolio website showcasing my software development experience, technical skills, education, and selected projects.
 
-**Live Portfolio:** [Add your deployed portfolio URL here]
+**Live Portfolio:** https://portfolio-pearl-ten-d5hfk2g7lo.vercel.app/
 
 ## About
 
