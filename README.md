@@ -22,7 +22,7 @@ A web-based analytics platform developed for SAIT's Green Building Technology Ac
 
 A full-stack productivity application with secure authentication, task management, categories, filtering, and daily motivational quotes.
 
-- [Live App](https://todoapp-kohl-one.vercel.app/)
+- [Live App](https://portfolio-pearl-ten-d5hfk2g7lo.vercel.app/)
 - [GitHub Repository](https://github.com/SoftDevCLF/to-do-app)
 
 ### Appomodoro
